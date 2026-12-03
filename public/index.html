@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Conecta - Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span><span>conecta</span></div>
+
+      <section class="my-profile">
+        <div id="meAvatar" class="avatar avatar-large">?</div>
+        <div class="profile-info">
+          <strong id="meName">Meu perfil</strong>
+          <span id="meUsername">@usuario</span>
+        </div>
+        <button id="editProfileBtn" class="icon-button" title="Editar perfil" aria-label="Editar perfil">✎</button>
+      </section>
+
+      <div class="section-title">
+        <span>Conversas</span>
+        <span class="online-count" id="onlineCount">0 online</span>
+      </div>
+      <div class="conversation active">
+        <div class="conversation-avatar">💬</div>
+        <div class="conversation-info">
+          <strong>Chat geral</strong>
+          <span>Converse com todos</span>
+        </div>
+        <span class="active-dot"></span>
+      </div>
+
+      <div class="section-title people-title">Pessoas online</div>
+      <div id="usersList" class="users-list">
+        <p class="empty-users">Carregando pessoas...</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="connection-dot"></span>
+        <span>Conectado ao chat</span>
+      </div>
+    </aside>
+
+    <section class="chat">
+      <header class="chat-header">
+        <div class="conversation-avatar header-avatar">💬</div>
+        <div>
+          <h1>Chat geral</h1>
+          <p><span class="connection-dot"></span> <span id="headerOnline">Conectando...</span></p>
+        </div>
+        <div class="header-actions">
+          <button id="profileHeaderBtn" class="outline-button">Meu perfil</button>
+        </div>
+      </header>
+
+      <div class="welcome-banner">
+        <div class="welcome-symbol">✦</div>
+        <div>
+          <strong>Um espaço para conversar!</strong>
+          <p>Envie mensagens e conheça quem está online.</p>
+        </div>
+      </div>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="day-label">Mensagens do chat</div>
+      </section>
+
+      <div id="typingStatus" class="typing-status"></div>
+
+      <form id="messageForm" class="message-form">
+        <button type="button" id="emojiBtn" class="emoji-button" title="Adicionar emoji">☺</button>
+        <input id="messageInput" type="text" maxlength="500" placeholder="Escreva uma mensagem..." autocomplete="off">
+        <button type="submit" class="send-button">Enviar <span>➤</span></button>
+      </form>
+      <p class="input-hint">Pressione Enter para enviar sua mensagem</p>
+    </section>
+  </main>
+
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="close-modal" aria-label="Fechar">×</button>
+      <div class="modal-heading">
+        <div class="modal-icon">✎</div>
+        <h2>Personalize seu perfil</h2>
+        <p>Essas informações serão exibidas para as outras pessoas.</p>
+      </div>
+
+      <form id="profileForm">
+        <label for="profileName">Nome</label>
+        <input id="profileName" type="text" maxlength="30" placeholder="Seu nome" required>
+
+        <label for="profileUsername">Nome de usuário</label>
+        <div class="username-input"><span>@</span><input id="profileUsername" type="text" maxlength="24" placeholder="seuusuario" required></div>
+
+        <label for="profileBio">Biografia</label>
+        <textarea id="profileBio" maxlength="100" rows="2" placeholder="Conte um pouco sobre você..."></textarea>
+
+        <label for="profileAvatar">Link da foto de perfil (opcional)</label>
+        <input id="profileAvatar" type="url" placeholder="https://...">
+
+        <label for="profileColor">Cor do seu avatar</label>
+        <input id="profileColor" class="color-input" type="color" value="#7c3aed">
+
+        <button type="submit" class="save-button">Salvar perfil</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
